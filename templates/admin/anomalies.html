@@ -1,0 +1,31 @@
+<div>
+
+    <h2 class="text-2xl font-bold mb-4">
+        Active Anomalies
+    </h2>
+
+    <div class="space-y-4">
+
+        {% for a in anomalies %}
+
+        <div class="bg-red-950 border border-red-800 p-4 rounded-xl">
+
+            <div class="font-bold text-lg">
+                {{ a.type }}
+            </div>
+
+            <div class="text-gray-300">
+                UID: {{ a.uid }}
+            </div>
+
+            <div class="text-gray-400 text-sm">
+                {{ a.timestamp }}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>

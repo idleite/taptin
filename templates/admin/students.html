@@ -1,0 +1,70 @@
+<div>
+
+    <h2 class="text-2xl font-bold mb-4">
+        Students
+    </h2>
+
+    <div class="grid grid-cols-3 gap-4">
+
+        {% for s in students %}
+
+        <div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
+
+            <div class="flex justify-between">
+
+                <div>
+                    <div class="text-xl font-bold">
+                        {{ s.name }}
+                    </div>
+
+                    <div class="text-gray-400">
+                        {{ s.uid }}
+                    </div>
+                </div>
+
+                <div>
+                    <span class="bg-blue-700 px-2 py-1 rounded">
+                        {{ s.state }}
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="mt-4 text-sm space-y-1">
+
+                <div>
+                    Current Room:
+                    <b>{{ s.current_room }}</b>
+                </div>
+
+                <div>
+                    Previous Room:
+                    <b>{{ s.previous_room }}</b>
+                </div>
+
+                <div>
+                    Expected Return:
+                    <b>{{ s.expected_return }}</b>
+                </div>
+
+            </div>
+
+            <div class="mt-4 flex gap-2">
+
+                <button
+                    hx-post="/admin/student/reset/{{ s.id }}"
+                    hx-target="closest div"
+                    class="bg-red-700 hover:bg-red-600 px-3 py-1 rounded"
+                >
+                    Reset State
+                </button>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
